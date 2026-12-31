@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hydro Thunder Tornado</title>
+<link rel="icon" type="image/webp" href="./brand/token.webp">  <script type="module" crossorigin src="./assets/index-Bxr1YqAO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BWkczqAB.css">
+</head>
+<body>
+<style>#load{z-index:99;color:#cfe9ff;text-align:center;background:#07060d;flex-direction:column;justify-content:center;align-items:center;gap:4vh;font:600 15px/1.4 system-ui,sans-serif;transition:opacity .5s;display:flex;position:fixed;inset:0}#load img{width:min(56vw,620px)}#load i{background:#ffffff1f;border-radius:4px;width:min(46vw,420px);height:8px;display:block;overflow:hidden}#load b{background:linear-gradient(90deg,#ff7a1a,#ffc63c);width:2%;height:100%;transition:width .3s;display:block}.test #load{display:none}</style>
+<div id="load"><img src="./brand/logo.webp" alt="Hydro Thunder Tornado"><i><b></b></i><span>Filling the river. The first visit takes a moment.</span></div>
+<script>
+// the bar follows the files that have arrived; about 45 MB come before the title
+(() => { const box = document.getElementById('load'), bar = box.querySelector('b'), say = t => { box.querySelector('span').textContent = t; }; let n = 0; const all = 45e6;
+  const eye = new PerformanceObserver(l => { for (const e of l.getEntries()) n += e.encodedBodySize || 0; bar.style.width = Math.min(96, 2 + 94 * n / all) + '%'; if (n > all * .93) say('Warming up the engines.'); }); eye.observe({ type: 'resource', buffered: true });
+  window.loaded = () => { eye.disconnect(); bar.style.width = '100%'; box.style.opacity = 0; setTimeout(() => box.remove(), 550); window.loaded = null; };
+  const stop = t => { if (!window.loaded) return; box.querySelector('i').remove(); say(t); };
+  let gl; try { gl = document.createElement('canvas').getContext('webgl2'); } catch { } if (!gl) stop('This browser cannot draw the game. Try a newer Chrome, Edge or Firefox on a computer.'); else gl.getExtension('WEBGL_lose_context')?.loseContext();
+  if (gl && matchMedia('(pointer:coarse) and (hover:none)').matches) say('This game needs a computer with a keyboard or a gamepad. It will not play well on a phone.');
+  addEventListener('unhandledrejection', () => stop('Something did not load. Reload the page to try again.'), { once: true }); })();
+</script>
+<canvas id="view"></canvas><div id="huds"></div><div id="ui"></div></body></html>
